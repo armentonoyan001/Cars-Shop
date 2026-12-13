@@ -5,9 +5,7 @@ import { supabase } from '../supabaseClient';
 import { FavoritesContext } from '../context/FavoritesContext';
 import ImageSlider from '../components/ImageSlider';
 import Notification from '../components/Notification';
-import ConfirmModal from '../components/ConfirmModal';
-import { Loader2, Calendar, Gauge, Fuel, User, MapPin, Heart, MessageCircle, Tag, Phone } from 'lucide-react';
-import './CarDetail.css';
+import { Loader2, Calendar, Gauge, Fuel, User, MapPin, Heart, Tag, Phone } from 'lucide-react';import './CarDetail.css';
 
 const CarDetail = () => {
   const { id } = useParams();
@@ -17,7 +15,6 @@ const CarDetail = () => {
   const [markingSold, setMarkingSold] = useState(false);
   const [showPhone, setShowPhone] = useState(false);
   const [notification, setNotification] = useState(null);
-  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   const { toggleFavorite, isFavorite } = useContext(FavoritesContext);
 
   useEffect(() => {
