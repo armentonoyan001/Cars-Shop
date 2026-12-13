@@ -1,19 +1,26 @@
 import React, { useContext } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { FavoritesContext } from '../context/FavoritesContext';
 import './CarCard.css';
 
 const CarCard = ({ car }) => {
   const { toggleFavorite, isFavorite } = useContext(FavoritesContext);
+  const navigate = useNavigate();
+
+  const handleCardClick = (e) => {
+    if (e.target.closest('.favorite-btn')) return;
+    navigate(`/car/${car.id}`);
+  };
 
   return (
-    <div className="car-card">
+    <div className="car-card clickable-card" onClick={handleCardClick}>
       <div className="car-image">
         <img src={car.main_image} alt={`${car.brand} ${car.model}`} />
         <button 
           className={`favorite-btn ${isFavorite(car.id) ? 'active' : ''}`}
           onClick={(e) => {
             e.preventDefault();
+            e.stopPropagation();
             toggleFavorite(car.id);
           }}
         >
@@ -33,7 +40,7 @@ const CarCard = ({ car }) => {
         </div>
         <div className="car-footer">
           <span className="car-price">${car.price.toLocaleString()}</span>
-          <Link to={`/car/${car.id}`} className="details-link">Մանրամասն</Link>
+          
         </div>
       </div>
     </div>
@@ -41,3 +48,4 @@ const CarCard = ({ car }) => {
 };
 
 export default CarCard;
+

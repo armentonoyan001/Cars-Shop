@@ -109,18 +109,12 @@
   color: #ff0000;
 }
 
-.details-link {
-  background-color: transparent;
-  color: #ff0000;
-  border: 1px solid #ff0000;
-  padding: 6px 12px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: 600;
-  transition: all 0.3s ease;
+.clickable-card {
+  cursor: pointer;
 }
 
-.details-link:hover {
-  background-color: #ff0000;
-  color: white;
+.clickable-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(255, 0, 0, 0.2);
+  border-color: #ff0000;
 }

@@ -46,11 +46,11 @@ const Header = () => {
           <NavLink to="/" end className={({ isActive }) => isActive ? 'active' : ''}>
             Գլխավոր
           </NavLink>
+          <NavLink to="/add-car" className={({ isActive }) => isActive ? 'active' : ''}>
+            Ավելացնել
+          </NavLink>
           {session ? (
             <>
-              <NavLink to="/add-car" className={({ isActive }) => isActive ? 'active' : ''}>
-                Ավելացնել
-              </NavLink>
               <NavLink to="/admin" className={({ isActive }) => isActive ? 'active' : ''}>
                 Admin
               </NavLink>

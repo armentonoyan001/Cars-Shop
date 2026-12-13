@@ -1,0 +1,58 @@
+.notification-overlay {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  animation: slideIn 0.3s ease-out;
+}
+
+.notification-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 300px;
+  max-width: 450px;
+  padding: 16px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  border-left: 5px solid #3b82f6;
+}
+
+.notification-card.success { border-left-color: #10b981; }
+.notification-card.error { border-left-color: #ef4444; }
+
+.notification-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon { width: 24px; height: 24px; }
+.icon.success { color: #10b981; }
+.icon.error { color: #ef4444; }
+.icon.info { color: #3b82f6; }
+
+.notification-message {
+  font-size: 14px;
+  color: #1f2937;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 4px;
+  margin-left: 10px;
+  transition: color 0.2s;
+}
+
+.close-btn:hover { color: #4b5563; }
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}

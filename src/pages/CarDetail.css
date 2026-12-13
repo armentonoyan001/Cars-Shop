@@ -101,7 +101,43 @@
   gap: 12px;
 }
 
-.contact-btn, .fav-btn {
+.sold-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px;
+  background-color: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sold-btn:hover {
+  background-color: #e5e7eb;
+  color: #1f2937;
+}
+
+.sold-badge-large {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px;
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 2px dashed #f87171;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.contact-btn, .msg-btn, .fav-btn {
   width: 100%;
   padding: 14px;
   border-radius: 8px;
@@ -115,13 +151,23 @@
 }
 
 .contact-btn {
-  background: #ff0000;
+  background: #2563eb;
   color: white;
   border: none;
 }
 
 .contact-btn:hover {
-  background: #cc0000;
+  background: #1d4ed8;
+}
+
+.msg-btn {
+  background: #f3f4f6;
+  color: #1f2937;
+  border: 1px solid #d1d5db;
+}
+
+.msg-btn:hover {
+  background: #e5e7eb;
 }
 
 .fav-btn {

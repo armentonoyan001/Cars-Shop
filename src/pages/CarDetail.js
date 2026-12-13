@@ -1,9 +1,12 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { getCarById } from '../services/carService';
+import { getCarById, markAsSold } from '../services/carService';
+import { supabase } from '../supabaseClient';
 import { FavoritesContext } from '../context/FavoritesContext';
 import ImageSlider from '../components/ImageSlider';
-import { Loader2, Calendar, Gauge, Fuel, User, MapPin, Heart, MessageCircle } from 'lucide-react';
+import Notification from '../components/Notification';
+import ConfirmModal from '../components/ConfirmModal';
+import { Loader2, Calendar, Gauge, Fuel, User, MapPin, Heart, MessageCircle, Tag, Phone } from 'lucide-react';
 import './CarDetail.css';
 
 const CarDetail = () => {
@@ -11,6 +14,10 @@ const CarDetail = () => {
   const navigate = useNavigate();
   const [car, setCar] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [markingSold, setMarkingSold] = useState(false);
+  const [showPhone, setShowPhone] = useState(false);
+  const [notification, setNotification] = useState(null);
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   const { toggleFavorite, isFavorite } = useContext(FavoritesContext);
 
   useEffect(() => {
@@ -28,13 +35,62 @@ const CarDetail = () => {
     fetchCar();
   }, [id, navigate]);
 
+  const handleMarkAsSold = async () => {
+    const inputCode = prompt('Մուտքագրեք սեփականատիրոջ կոդը՝ մեքենան վաճառված նշելու համար:');
+    
+    if (inputCode === car.owner_code) {
+      setMarkingSold(true);
+      try {
+        await markAsSold(car.id);
+        setCar({ ...car, is_sold: true });
+        setNotification({ message: 'Մեքենան նշվեց որպես վաճառված: Ադմինը կջնջի այն շուտով:', type: 'success' });
+      } catch (error) {
+        console.error('Error marking as sold:', error);
+        setNotification({ message: 'Սխալ տեղի ունեցավ:', type: 'error' });
+      } finally {
+        setMarkingSold(false);
+      }
+    } else if (inputCode !== null) {
+      setNotification({ message: 'Սխալ կոդ: Միայն սեփականատերը կարող է նշել որպես վաճառված:', type: 'error' });
+    }
+  };
+
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    const checkAdmin = async () => {
+      const localAuth = localStorage.getItem('isAdminLoggedIn');
+      if (localAuth === 'true') {
+        setIsAdmin(true);
+        return;
+      }
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session) setIsAdmin(true);
+      } catch (e) {
+        setIsAdmin(false);
+      }
+    };
+    checkAdmin();
+  }, []);
+
   if (loading) return <div className="admin-loading"><Loader2 className="animate-spin" /></div>;
   if (!car) return <div className="container">Car not found</div>;
+  if (car && car.status !== 'approved' && !isAdmin) {
+    return <div className="container">This car is not available for viewing.</div>;
+  }
 
   const displayImages = car.images && car.images.length > 0 ? car.images : [car.main_image];
 
   return (
     <div className="container car-detail-page">
+      {notification && (
+        <Notification 
+          message={notification.message} 
+          type={notification.type} 
+          onClose={() => setNotification(null)} 
+        />
+      )}
       <div className="detail-layout">
         <div className="detail-main">
           <ImageSlider images={displayImages} />
@@ -62,6 +118,14 @@ const CarDetail = () => {
               <div className="spec-item">
                 <span className="spec-label">Վազք</span>
                 <span className="spec-value">{car.mileage.toLocaleString()} կմ</span>
+              </div>
+              <div className="spec-item">
+                <span className="spec-label">Տարածաշրջան</span>
+                <span className="spec-value">{car.region}</span>
+              </div>
+              <div className="spec-item">
+                <span className="spec-label">Քաղաք / Գյուղ</span>
+                <span className="spec-value">{car.city}</span>
               </div>
               <div className="spec-item">
                 <span className="spec-label">Շարժիչի ծավալ</span>
@@ -123,9 +187,24 @@ const CarDetail = () => {
               </div>
 
               <div className="action-buttons">
-                <button className="contact-btn">
-                  <MessageCircle size={20} /> Կապնվել վաճառողի հետ
-                </button>
+                {car.is_sold ? (
+                  <div className="sold-badge-large">
+                    <Tag size={24} /> ՎԱՃԱՌՎԱԾ Է
+                  </div>
+                ) : (
+                  <>
+                    <button className="contact-btn" onClick={() => setShowPhone(!showPhone)}>
+                      <Phone size={20} /> {showPhone ? car.phone : 'Ցույց տալ հեռախոսահամարը'}
+                    </button>
+                    <button 
+                      className="sold-btn"
+                      onClick={handleMarkAsSold}
+                      disabled={markingSold}
+                    >
+                      <Tag size={20} /> {markingSold ? 'Մշակվում է...' : 'Նշել որպես վաճառված'}
+                    </button>
+                  </>
+                )}
                 <button 
                   className={`fav-btn ${isFavorite(car.id) ? 'active' : ''}`}
                   onClick={() => toggleFavorite(car.id)}

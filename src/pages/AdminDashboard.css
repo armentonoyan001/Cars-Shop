@@ -85,6 +85,76 @@
   color: #a71d2a;
 }
 
+.status-approved {
+  color: #28a745;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+}
+
+.status-pending {
+  color: #ffc107;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+}
+
+.status-rejected {
+  color: #dc3545;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+}
+
+.status-sold {
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+  background: #f3f4f6;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.row-sold {
+  background-color: #f9fafb !important;
+  opacity: 0.7;
+}
+
+.row-sold .admin-thumb {
+  filter: grayscale(1);
+}
+
+.approve-action {
+  background: none;
+  border: none;
+  color: #28a745;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.approve-action:hover {
+  color: #218838;
+}
+
+.reject-action {
+  background: none;
+  border: none;
+  color: #dc3545;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.reject-action:hover {
+  color: #a71d2a;
+}
+
 .admin-loading {
   display: flex;
   justify-content: center;

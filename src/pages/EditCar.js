@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { getCarById, updateCar, uploadImage } from '../services/carService';
+import { getCarById, updateCar, uploadImage, deleteImage } from '../services/carService';
 import ImageSlider from '../components/ImageSlider';
 import { Loader2, Upload, X } from 'lucide-react';
 import './AddCar.css'; // Reuse AddCar styles
@@ -73,29 +73,29 @@ const EditCar = () => {
 
     setSaving(true);
     try {
-      const uploadPromises = files.map(file => uploadImage(file));
-      const uploadedUrls = await Promise.all(uploadPromises);
-      
-      setImages(prev => {
-        const newImages = [...prev, ...uploadedUrls];
-        if (!mainImage && newImages.length > 0) {
-          setMainImage(newImages[0]);
-        }
-        return newImages;
-      });
+      for (const file of files) {
+        const url = await uploadImage(file);
+        setImages(prev => {
+          const updated = [...prev, url];
+          if (!mainImage && updated.length === 1) setMainImage(url);
+          return updated;
+        });
+      }
     } catch (error) {
-      console.error('Error uploading images:', error);
+      alert(`Սխալ նկարը վերբեռնելիս: ${error.message}`);
     } finally {
       setSaving(false);
     }
   };
 
-  const removeImage = (urlToRemove) => {
+  const removeImage = async (urlToRemove) => {
     setImages(prev => prev.filter(url => url !== urlToRemove));
     if (mainImage === urlToRemove) {
       const remaining = images.filter(url => url !== urlToRemove);
       setMainImage(remaining.length > 0 ? remaining[0] : '');
     }
+    // Delete from storage
+    await deleteImage(urlToRemove);
   };
 
   const handleSubmit = async (e) => {
@@ -215,7 +215,7 @@ const EditCar = () => {
             <label className="upload-btn">
               <Upload size={20} />
               Ավելացնել նկարներ
-              <input type="file" multiple accept="image/*" onChange={handleImageChange} hidden />
+              <input type="file" multiple accept="image/*,.heic,.heif" onChange={handleImageChange} hidden />
             </label>
             {saving && <div className="loading-indicator"><Loader2 className="animate-spin" /> Պահպանվում է...</div>}
           </div>

@@ -30,14 +30,7 @@ function App() {
             <Route path="/car/:id" element={<CarDetail />} />
             <Route path="/favorites" element={<Favorites />} />
             <Route path="/login" element={<Login />} />
-            <Route 
-              path="/add-car" 
-              element={
-                <ProtectedRoute>
-                  <AddCar />
-                </ProtectedRoute>
-              } 
-            />
+            <Route path="/add-car" element={<AddCar />} />
             <Route 
               path="/edit-car/:id" 
               element={

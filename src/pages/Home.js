@@ -21,7 +21,7 @@ const Home = () => {
   useEffect(() => {
     const fetchCars = async () => {
       try {
-        const data = await getCars();
+        const data = await getCars(true); // Fetch only approved cars for home page
         setCars(data);
       } catch (error) {
         console.error('Error fetching cars:', error);
