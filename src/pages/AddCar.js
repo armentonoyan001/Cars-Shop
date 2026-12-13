@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { createCar, uploadImage, deleteImage } from '../services/carService';
 import ImageSlider from '../components/ImageSlider';
 import Notification from '../components/Notification';
-import { Loader2, Upload, X, ChevronRight, ChevronLeft, CheckCircle, Info, Image as ImageIcon, Phone, ShieldCheck, Eye, EyeOff, MapPin as MapPinIcon } from 'lucide-react';
+import { Loader2, Upload, X, ChevronRight, ChevronLeft, CheckCircle, Info, Image as ImageIcon, Phone, ShieldCheck, Eye, EyeOff} from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import './AddCar.css';
 
